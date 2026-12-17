@@ -59,14 +59,14 @@ function openDetail(id) {
   const ad = findAd(id, state.ads);
   if (!ad) { showToast('این آگهی دیگر در دسترس نیست.', 'error'); return; }
   renderDetail($('#detail-content'), ad, state.ads, state.favorites.has(id));
-  detailDialog.showModal();
+  if (!detailDialog.open) detailDialog.showModal();
 }
 function openReport(id) {
   const ad = findAd(id, state.ads);
   if (!ad) { showToast('آگهی پیدا نشد.', 'error'); return; }
+  $('#report-form').reset();
   $('#report-ad-id').value = id;
   $('#report-ad-title').textContent = `گزارش برای: ${ad.title}`;
-  $('#report-form').reset();
   reportDialog.showModal();
 }
 function toggleFavorite(id) {
