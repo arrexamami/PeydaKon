@@ -111,6 +111,7 @@ $('#hero-search').addEventListener('submit', (event) => {
   render();
   $('#listings').scrollIntoView({ behavior: 'smooth' });
 });
+$('#filter-form').addEventListener('submit', (event) => event.preventDefault());
 $('#filter-query').addEventListener('input', render);
 $('#filter-category').addEventListener('change', () => { activeCategory = ''; render(); });
 $('#filter-city').addEventListener('change', render);
