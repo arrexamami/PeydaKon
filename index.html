@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="PeydaKon؛ سامانه فارسی ثبت و جست‌وجوی اشیای گمشده و پیدا شده در ایران.">
+  <title>پیداکن | شاید چیزی که گم کردی، اینجا منتظرته!</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="پیداکن، صفحه اصلی"><img src="assets/icons/brand.svg" alt="" width="42" height="42"><span>پیدا<span class="brand-accent">کن</span><small>پلتفرم هوشمند اشیای گمشده</small></span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="باز کردن فهرست" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
+        <a href="#home">خانه</a><a href="#listings">آگهی‌ها</a><a href="#how-it-works">راهنما</a><a href="#dashboard">داشبورد</a><a href="#about">درباره ما</a>
+      </nav>
+      <div class="header-actions"><button class="button button-quiet header-login" data-scroll="dashboard">داشبورد من</button><button class="button button-primary" data-open-ad="lost"><span aria-hidden="true">＋</span> ثبت آگهی</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> شبکه‌ای برای پیدا کردن دوباره</div>
+          <h1>شاید چیزی که <span class="gradient-text">گم کردی،</span><br>اینجا منتظرته!</h1>
+          <p class="hero-lead">یک نشانه کوچک کافی است. بین آگهی‌های گمشده و پیدا شده بگرد، یا با چند قدم ساده به دیگران کمک کن.</p>
+          <form class="hero-search" id="hero-search" role="search">
+            <span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="hero-query">نام یا توضیح شیء</label><input id="hero-query" name="q" type="search" placeholder="مثلاً کیف پول، گوشی یا کارت ملی..." autocomplete="off">
+            <button type="submit" class="button button-primary">جست‌وجو <span aria-hidden="true">←</span></button>
+          </form>
+          <div class="hero-meta"><div class="avatar-stack" aria-hidden="true"><span>م</span><span>ع</span><span>ن</span><span>+</span></div><span>همراه آدم‌هایی که به هم کمک می‌کنند</span><span class="meta-divider"></span><span><b id="hero-total">۰</b> آگهی ثبت‌شده</span></div>
+        </div>
+        <div class="hero-art" aria-label="تصویر تزئینی مسیر پیدا کردن اشیای گمشده" role="img"><img src="assets/images/hero-orbit.svg" alt=""><div class="floating-note note-top"><span class="note-icon cyan">⌕</span><span><b>جست‌وجوی هوشمند</b><small>سریع‌تر به نتیجه برس</small></span></div><div class="floating-note note-bottom"><span class="note-icon violet">✓</span><span><b>یک خبر خوب!</b><small>امیدواریم پیدایش کنی</small></span></div><div class="art-caption"><span class="caption-star">✦</span> یک جامعه، هزاران سرنخ</div></div>
+      </div>
+      <div class="container stats-strip" aria-label="آمار سامانه"><div class="stat-item"><span class="stat-icon">⌕</span><span><b id="stat-total">۰</b><small>آگهی فعال</small></span></div><div class="stat-item"><span class="stat-icon">⌖</span><span><b id="stat-cities">۰</b><small>شهر تحت پوشش</small></span></div><div class="stat-item"><span class="stat-icon">♡</span><span><b id="stat-favorites">۰</b><small>مورد علاقه شما</small></span></div><div class="stat-note"><span class="pulse-dot"></span>هر سرنخ، یک قدم به پیدا شدن نزدیک‌تر</div></div>
+    </section>
+
+    <section class="section categories-section" aria-labelledby="categories-title">
+      <div class="container"><div class="section-heading compact-heading"><div><span class="eyebrow">از کجا شروع کنیم؟</span><h2 id="categories-title">دنبال چه چیزی می‌گردی؟</h2></div><button class="text-button" data-scroll="listings">دیدن همه آگهی‌ها <span aria-hidden="true">←</span></button></div><div class="category-grid" id="category-grid"></div></div>
+    </section>
+
+    <section class="section listing-section" id="listings" aria-labelledby="listings-title">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">سرنخ‌ها اینجاست</span><h2 id="listings-title">آگهی‌های تازه</h2><p>شاید چیزی که دنبالش هستی همین‌جا باشد.</p></div><button class="button button-outline" data-open-ad="found">＋ من چیزی پیدا کردم</button></div>
+        <form class="filter-panel" id="filter-form">
+          <label class="filter-search"><span aria-hidden="true">⌕</span><span class="sr-only">جست‌وجو در آگهی‌ها</span><input id="filter-query" type="search" placeholder="جست‌وجو در عنوان و توضیحات..."></label>
+          <label><span class="sr-only">دسته‌بندی</span><select id="filter-category"><option value="">همه دسته‌ها</option></select></label>
+          <label><span class="sr-only">شهر</span><select id="filter-city"><option value="">همه شهرها</option></select></label>
+          <label><span class="sr-only">نوع آگهی</span><select id="filter-type"><option value="">گمشده و پیدا شده</option><option value="lost">گمشده</option><option value="found">پیدا شده</option></select></label>
+          <button type="button" class="filter-reset" id="reset-filters">پاک کردن فیلترها</button>
+        </form>
+        <div class="results-line"><span id="results-count">۰ آگهی</span><span class="results-live"><i></i> تازه‌ترین سرنخ‌ها</span></div>
+        <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>چیزی پیدا نشد</h3><p>فیلترها را تغییر بده یا عبارت دیگری جست‌وجو کن.</p><button class="button button-outline" id="empty-reset">نمایش همه آگهی‌ها</button></div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how-it-works"><div class="container how-layout"><div class="how-intro"><span class="eyebrow">ساده و بی‌دردسر</span><h2>از گم شدن تا<br><span class="gradient-text">پیدا شدن</span></h2><p>پیداکن کمک می‌کند سرنخ‌ها در یک جای امن و مرتب کنار هم قرار بگیرند.</p><button class="button button-primary" data-open-ad="lost">همین حالا شروع کن <span aria-hidden="true">←</span></button></div><div class="steps-grid"><article class="step-card"><span class="step-number">۰۱</span><span class="step-symbol">✎</span><h3>آگهی ثبت کن</h3><p>درباره وسیله، زمان و محل گم‌شدن یا پیدا کردنش بنویس.</p></article><article class="step-card"><span class="step-number">۰۲</span><span class="step-symbol">⌕</span><h3>سرنخ‌ها را جست‌وجو کن</h3><p>با فیلتر شهر و دسته‌بندی، آگهی‌های مرتبط را پیدا کن.</p></article><article class="step-card"><span class="step-number">۰۳</span><span class="step-symbol">♡</span><h3>پیگیری کن</h3><p>آگهی‌ها را ذخیره کن و در این نسخه نمایشی درخواست ارتباط ثبت کن.</p></article></div></div></section>
+
+    <section class="section dashboard-section" id="dashboard"><div class="container"><div class="section-heading"><div><span class="eyebrow">گوشه شخصی تو</span><h2>داشبورد من</h2><p>آگهی‌ها و علاقه‌مندی‌های ثبت‌شده روی همین دستگاه.</p></div><span class="local-badge"><span></span> ذخیره محلی</span></div><div class="dashboard-grid"><div class="dashboard-card dashboard-summary"><div class="dash-card-head"><div><h3>نمای کلی</h3><p>وضعیت فعالیت‌های تو</p></div><span class="dash-icon">▦</span></div><div class="dashboard-metrics"><div><b id="dash-my-ads">۰</b><span>آگهی من</span></div><div><b id="dash-favorites">۰</b><span>علاقه‌مندی</span></div><div><b id="dash-reports">۰</b><span>گزارش ثبت‌شده</span></div><div><b id="dash-requests">۰</b><span>درخواست ارتباط</span></div></div><div class="dashboard-foot"><span class="pulse-dot"></span> داده‌ها فقط در مرورگر فعلی ذخیره می‌شوند</div></div><div class="dashboard-card category-chart"><div class="dash-card-head"><div><h3>آگهی‌ها بر اساس دسته</h3><p>نمای کلی از آگهی‌های موجود</p></div><span class="chart-label">همه آگهی‌ها</span></div><div id="category-bars" class="category-bars"></div></div></div></div></section>
+
+    <section class="section trust-section" id="about"><div class="container trust-card"><div><span class="eyebrow">درباره پیداکن</span><h2>گاهی یک سرنخ،<br>همه‌چیز را عوض می‌کند.</h2><p>پیداکن یک نمونه اولیه فارسی برای پیوند دادن افرادی است که چیزی گم کرده‌اند با کسانی که چیزی پیدا کرده‌اند. این نسخه روی دستگاه شما اجرا می‌شود و برای استفاده واقعی به سرویس امن سمت سرور نیاز دارد.</p><a class="text-button" href="#how-it-works">بیشتر درباره روش کار <span aria-hidden="true">←</span></a></div><div class="trust-visual"><div class="trust-orbit orbit-a"></div><div class="trust-orbit orbit-b"></div><div class="trust-center"><img src="assets/icons/brand.svg" alt="" width="64" height="64"><span>باهم<br>پیدا می‌کنیم</span></div><span class="orbit-node node-a">⌕</span><span class="orbit-node node-b">♡</span><span class="orbit-node node-c">✦</span></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><a class="brand" href="#home"><img src="assets/icons/brand.svg" alt="" width="40" height="40"><span>پیدا<span class="brand-accent">کن</span><small>شاید چیزی که گم کردی، اینجا منتظرته!</small></span></a><p>ساخته‌شده برای لحظه‌ای که دوباره پیدایش می‌کنی.</p><div class="footer-links"><a href="#listings">آگهی‌ها</a><a href="#about">درباره ما</a><a href="#how-it-works">راهنما</a></div></div><div class="container footer-bottom"><span>© ۱۴۰۴ پیداکن · نسخه نمایشی</span><span>حریم خصوصی مهم است؛ اطلاعات تماس در آگهی‌ها نمایش داده نمی‌شود.</span><a href="#home" aria-label="بازگشت به بالای صفحه">↑ بازگشت به بالا</a></div></footer>
+
+  <dialog class="app-dialog" id="ad-dialog" aria-labelledby="ad-dialog-title"><div class="dialog-head"><div><span class="eyebrow">یک سرنخ تازه</span><h2 id="ad-dialog-title">ثبت آگهی</h2></div><button class="icon-button" type="button" data-close="ad-dialog" aria-label="بستن">×</button></div><p class="dialog-description">هرچه جزئیات دقیق‌تری بنویسی، احتمال پیدا شدن بیشتر می‌شود.</p><form id="ad-form" class="dialog-form"><input type="hidden" name="id" id="ad-id"><div class="form-row"><label>نوع آگهی<select name="type" id="ad-type" required><option value="lost">وسیله‌ای گم کرده‌ام</option><option value="found">وسیله‌ای پیدا کرده‌ام</option></select></label><label>دسته‌بندی<select name="category" id="ad-category" required></select></label></div><label>عنوان آگهی<input name="title" id="ad-title" required minlength="3" maxlength="70" placeholder="مثلاً کیف دستی قهوه‌ای"></label><label>توضیحات<textarea name="description" id="ad-description" required minlength="10" maxlength="500" rows="4" placeholder="نشانه‌های قابل شناسایی، رنگ و جزئیات مهم..."></textarea></label><div class="form-row"><label>شهر<select name="city" id="ad-city" required></select></label><label>محل تقریبی<input name="location" id="ad-location" required maxlength="80" placeholder="مثلاً نزدیک میدان ولیعصر"></label></div><div class="form-row"><label>تاریخ تقریبی<input name="date" id="ad-date" type="date" required></label><label>نشانه تصویری<select name="emoji" id="ad-emoji"><option value="📦">📦 بسته یا سایر</option><option value="📱">📱 موبایل</option><option value="👜">👜 کیف</option><option value="🪪">🪪 مدارک</option><option value="💻">💻 لپ‌تاپ</option><option value="🔑">🔑 کلید</option><option value="🐾">🐾 حیوان خانگی</option></select></label></div><p class="privacy-hint"><span>◈</span> شماره تماس و اطلاعات شخصی در این فرم دریافت یا عمومی نمی‌شود.</p><div class="dialog-actions"><button class="button button-primary" type="submit">ذخیره آگهی</button><button class="button button-quiet" type="button" data-close="ad-dialog">انصراف</button></div></form></dialog>
+
+  <dialog class="app-dialog compact-dialog" id="report-dialog" aria-labelledby="report-title"><div class="dialog-head"><div><span class="eyebrow">کمک به امن ماندن جامعه</span><h2 id="report-title">گزارش آگهی</h2></div><button class="icon-button" type="button" data-close="report-dialog" aria-label="بستن">×</button></div><p class="dialog-description" id="report-ad-title"></p><form id="report-form" class="dialog-form"><input type="hidden" id="report-ad-id"><label>دلیل گزارش<select id="report-reason" required><option value="">انتخاب کن</option><option>اطلاعات گمراه‌کننده</option><option>محتوای نامناسب</option><option>آگهی تکراری</option><option>نگرانی درباره حریم خصوصی</option><option>سایر موارد</option></select></label><label>توضیح کوتاه (اختیاری)<textarea id="report-note" rows="3" maxlength="240" placeholder="جزئیات بیشتر..."></textarea></label><p class="privacy-hint">گزارش فقط روی همین دستگاه ذخیره می‌شود و به مدیر سامانه ارسال نمی‌شود.</p><div class="dialog-actions"><button class="button button-primary" type="submit">ثبت گزارش</button><button class="button button-quiet" type="button" data-close="report-dialog">انصراف</button></div></form></dialog>
+
+  <dialog class="app-dialog detail-dialog" id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-head"><span class="eyebrow">جزئیات آگهی</span><button class="icon-button" type="button" data-close="detail-dialog" aria-label="بستن">×</button></div><div id="detail-content"></div></dialog>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
